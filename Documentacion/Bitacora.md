@@ -121,3 +121,17 @@ Se trabajo en el guion, escaleta y otra documentación. Quedan como pendientes p
 modificar el código para lograr el criterio de equilibrio, solicitar una revisón del guión del video. Modificar la escaleta para agregar la mayor cantidad de figuras del artículo y obtenidas por la simulacion posibles.
 
 Una vez hecho esto, se pude continuar con el montaje del video, que incluye la creación de animaciones, assets y grabación de voz en off. 
+
+04/12/26
+
+La simulacion llega al criterio de estabilidad, tambiando la tolerancia de 0.02 a 0.2. el cambio de bins influye en la medición, pero no parece ser lo que habilitó la convergencia.
+
+Entre los commits ac420c9 y 65a10e2, en test2.py:
+
+tolerance cambió de 0.02 a 0.2.
+El histograma pasó de 50 bins a 20, haciéndolo más grueso.
+La regla de intercambio y la lógica que cuenta controles consecutivos no cambiaron.
+
+Separando ambos efectos con tres seeds: con tolerancia 0.2, convergieron tanto 20 como 50 bins; al mantener 20 bins y bajar solo la tolerancia a 0.02, ninguna convergió en 500 sweeps. Además, con los parámetros actuales, 20 de 20 seeds (0–19) convergieron en el sweep 80; la última distancia estuvo entre 0.023 y 0.070.
+
+El sweep 80 se explica por la lógica de parada: guarda el primer histograma en el sweep 20 y necesita tres comparaciones consecutivas bajo el umbral, en los sweeps 40, 60 y 80. Con 0.2, todas pasan enseguida. Eso confirma que el criterio se alcanza, pero no demuestra por sí solo que se haya alcanzado el equilibrio de Boltzmann: solo indica que los histogramas discretizados cambiaron poco entre esos controles. La tolerancia actual es bastante permisiva.

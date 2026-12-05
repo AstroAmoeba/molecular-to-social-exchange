@@ -19,7 +19,7 @@ def run_simulation(
     n_agents=1000,
     max_sweeps=2000,
     check_every_sweeps=20,
-    tolerance=0.2,
+    tolerance=0.05,
     required_stable_checks=3,
     seed=42,
 ):
