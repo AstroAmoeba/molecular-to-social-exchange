@@ -45,10 +45,10 @@
 - [x] Implementar regla de redistribución:
   - $E'_i=\varepsilon(E_i+E_j)$
   - $E'_j=(1-\varepsilon)(E_i+E_j)$ con $\varepsilon\sim U(0,1)$.
-- [ ] Definir y documentar qué cuenta como "un paso" (colisión vs. sweep).
-- [ ] Iterar hasta distribución aproximadamente estacionaria.
+- [x] Definir y documentar qué cuenta como "un paso" (colisión vs. sweep).
+- [x] Iterar hasta distribución aproximadamente estacionaria.
 - [x] Verificar numéricamente $E_{tot}=\sum E_i$ constante.
-- [ ] Lograr verificar una condicion de equilibrio. 
+- [x] Lograr verificar una condicion de equilibrio. 
 
 
 
@@ -72,8 +72,9 @@
 
 ### B6. Video (Semanas 4–5)
 - [x] Redactar guion (en paralelo desde antes).
+- [ ] Escaleta
 - [ ] Diseñar analogías y animaciones.
-- [ ] Grabar.
+- [ ] Grabar / generar elementos visuales.
 - [ ] Editar.
 - [ ] Verificar que el nivel sea divulgativo.
 

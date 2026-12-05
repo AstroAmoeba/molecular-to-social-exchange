@@ -43,7 +43,7 @@ Esta función configura y ejecuta la simulación. Sus parámetros predeterminado
 - `n_agents=1000`: cantidad de agentes.
 - `max_sweeps=2000`: máximo de rondas.
 - `check_every_sweeps=20`: frecuencia con que se revisa el histograma.
-- `tolerance=0.2`: umbral estricto para la distancia entre dos histogramas consecutivos; la distancia debe ser menor que este valor.
+- `tolerance=0.05`: umbral estricto para la distancia entre dos histogramas consecutivos; la distancia debe ser menor que este valor.
 - `required_stable_checks=3`: cantidad de comparaciones consecutivas bajo el umbral que se exigen para declarar la convergencia.
 - `seed=42`: semilla del generador de números aleatorios, útil para reproducir la secuencia en el mismo entorno de software.
 
@@ -88,6 +88,8 @@ Esta es la distancia de variación total entre las distribuciones discretizadas 
 Si la distancia es estrictamente menor que `tolerance`, se incrementa `stable_checks`; si no, el contador vuelve a cero. Cuando el contador alcanza `required_stable_checks`, el código asigna `converged = True` y termina. Con los parámetros predeterminados, el primer histograma se guarda en la ronda 20 y las comparaciones comienzan en la ronda 40; hacen falta tres comparaciones consecutivas bajo el umbral para detenerse por convergencia.
 
 Este es un criterio práctico de estabilidad del histograma, no una prueba matemática de que el sistema haya alcanzado un equilibrio definitivo. Además, al agrupar las energías en intervalos, el histograma puede no reflejar cambios pequeños dentro de una misma categoría. Si se alcanza `max_sweeps` antes de cumplir el criterio, la simulación termina igualmente y `converged` permanece en `False`.
+
+Los límites de los intervalos se definen una sola vez mediante histogram_edges = np.linspace(0, 10, 21) y se reutilizan en cada control de la simulación. Así, los 20 bins regulares conservan los mismos límites y el mismo ancho de 0.5 unidades de energía media en todos los sweeps. Las energías mayores que 10 se cuentan por separado en una categoría de desbordamiento; esta categoría no es un bin regular de ancho 0.5.
 
 ### 5. Conservación de la energía y resultados
 
