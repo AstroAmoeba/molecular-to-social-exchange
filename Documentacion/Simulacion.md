@@ -126,8 +126,8 @@ $$
 D=\frac{1}{2}\sum_k |p_k^{(actual)}-p_k^{(anterior)}|
 $$
 
-donde cada $p_k$ es la proporción de agentes en una categoría del histograma. Si $D < 0.2$, cuenta ese control como estable. Necesita **tres controles consecutivos** que cumplan esa condición para detener la simulación.
+donde cada $p_k$ es la proporción de agentes en una categoría del histograma. Si $D < 0.05$, cuenta ese control como estable. Necesita **tres controles consecutivos** que cumplan esa condición para detener la simulación.
 
-Es un umbral para el cambio entre distribuciones agrupadas en bins. La distancia tiene un máximo de 1; intuitivamente, una distancia de 0.2 indica una diferencia apreciable entre las proporciones de los histogramas.
+Es un umbral para el cambio entre distribuciones agrupadas en bins. La distancia tiene un máximo de 1.
 
 Usando una toleracia de 0.05 se puede cumplir el criterio de estacionariedad con 10 diferentes seeds. 
